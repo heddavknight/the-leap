@@ -75,6 +75,17 @@ nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; a
 .cta-btn-light { color: var(--white); border-color: rgba(255,255,255,0.4); }
 .cta-btn-light:hover { background: var(--white); color: var(--accent); }
 .cta-btn-block { width: 100%; margin-top: 28px; }
+.float-apply { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(140%); z-index: 200; display: inline-flex; align-items: center; gap: 8px; padding: 14px 26px; background: var(--accent); color: var(--white); font-family: var(--font-body); font-size: 0.76rem; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; border-radius: 999px; box-shadow: 0 6px 24px rgba(0,0,0,0.18); opacity: 0; pointer-events: none; transition: transform 0.35s ease, opacity 0.35s ease, background 0.2s, color 0.2s; }
+.float-apply.visible { transform: translateX(-50%) translateY(0); opacity: 1; pointer-events: auto; }
+.float-apply:hover { background: var(--white); color: var(--accent); }
+@media (min-width: 768px) { .float-apply { left: auto; right: 28px; transform: translateX(0) translateY(140%); } .float-apply.visible { transform: translateX(0) translateY(0); } }
+.reviews { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
+.review-grid { display: grid; grid-template-columns: 1fr; gap: 32px; align-items: center; }
+.review-video { width: 100%; border-radius: 6px; background: #000; display: block; box-shadow: 0 10px 40px rgba(0,0,0,0.12); }
+.review-quote { margin: 0; }
+.review-quote p { font-family: var(--font-display); font-size: 1.35rem; line-height: 1.5; color: var(--text); font-style: italic; margin: 0 0 16px; }
+.review-quote cite { font-family: var(--font-body); font-style: normal; font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-light); }
+@media (min-width: 768px) { .review-grid { grid-template-columns: 1fr 1fr; gap: 48px; } }
 
 /* OFFER CARD */
 .programs { padding: 0 48px 80px; max-width: 1000px; margin: 0 auto; }
@@ -235,6 +246,61 @@ footer { background: var(--accent); color: rgba(255,255,255,0.55); padding: 40px
   <div class="divider-line"></div>
 </div>
 
+<!-- APPLICATION FORM (TOP) -->
+<section class="form-section" id="apply-top">
+  <div class="form-intro">
+    <h2>Ready to <em>leap</em>?</h2>
+    <p>Spaces are limited and the group is kept small on purpose. Apply below to tell me about your leap, or read on to see exactly how the six weeks work.</p>
+  </div>
+
+  <form class="leap-form" id="leapFormTop" action="https://formspree.io/f/xdarlzyb" method="POST">
+    <input type="hidden" name="_subject" value="New enquiry — The Leap">
+
+    <div class="field">
+      <label class="field-label" for="nameTop">Your name</label>
+      <input type="text" id="nameTop" name="name" placeholder="First name is fine" required>
+    </div>
+
+    <div class="field">
+      <label class="field-label" for="contactTop">WhatsApp (with country code) or Instagram handle</label>
+      <p class="field-hint">So I can reach you about your spot. Please include your country code for WhatsApp.</p>
+      <input type="text" id="contactTop" name="contact" placeholder="e.g. +34 612 345 678 or @yourhandle" required>
+    </div>
+
+    <div class="field">
+      <label class="field-label" for="leapTop">What's the thing you've been wanting to do or change?</label>
+      <textarea id="leapTop" name="leap" placeholder="The business, the move, the project, the conversation… whatever it is. A few sentences is enough." required></textarea>
+    </div>
+
+    <div class="field">
+      <label class="field-label" for="blockerTop">What's getting in the way?</label>
+      <textarea id="blockerTop" name="blocker" placeholder="Fear, overthinking, not knowing where to start, waiting to feel ready… whatever's true for you." required></textarea>
+    </div>
+
+    <div class="field">
+      <label class="field-label" for="extraTop">Anything else you want me to know? (optional)</label>
+      <textarea id="extraTop" name="extra" placeholder="Totally optional."></textarea>
+    </div>
+
+    <div class="submit-wrap">
+      <button type="submit">Tell me about it →</button>
+      <p class="submit-note">No commitment. I'll read it and get back to you personally within 24 hours.</p>
+    </div>
+  </form>
+
+  <div class="success-message" id="successMessageTop">
+    <div class="success-icon">✦</div>
+    <h2 class="success-title">Got it, thank you.</h2>
+    <p class="success-body">I've got your message and I'll get back to you personally within 24 hours. Talk soon.</p>
+  </div>
+</section>
+
+<div class="divider">
+  <div class="divider-line"></div>
+  <div class="divider-dot"></div>
+  <div class="divider-line"></div>
+</div>
+
 <!-- PROSE — PAIN -->
 <section class="prose">
   <h2>You already <em>know</em> what it is</h2>
@@ -278,6 +344,17 @@ footer { background: var(--accent); color: rgba(255,255,255,0.55); padding: 40px
 
   <div class="tl-item">
     <div class="tl-week">
+      <div class="tl-week-num">Break</div>
+      <div class="tl-week-date">Dec 23</div>
+    </div>
+    <div class="tl-body">
+      <h3 class="tl-title">Christmas week off</h3>
+      <p class="tl-text">We pause over the Christmas week so you can rest and be with the people you love. We pick back up the following week.</p>
+    </div>
+  </div>
+
+  <div class="tl-item">
+    <div class="tl-week">
       <div class="tl-week-num">Week 3</div>
       <div class="tl-week-date">Dec 30</div>
     </div>
@@ -297,17 +374,6 @@ footer { background: var(--accent); color: rgba(255,255,255,0.55); padding: 40px
       <span class="tl-badge">Group Class</span>
       <h3 class="tl-title">Specific actions and clarity</h3>
       <p class="tl-text">Turn the vague "someday" into a clear set of concrete next steps you can actually take.</p>
-    </div>
-  </div>
-
-  <div class="tl-item">
-    <div class="tl-week">
-      <div class="tl-week-num">Break</div>
-      <div class="tl-week-date">Dec 23</div>
-    </div>
-    <div class="tl-body">
-      <h3 class="tl-title">Christmas week off</h3>
-      <p class="tl-text">We pause over the Christmas week so you can rest and be with the people you love. We pick back up the following week.</p>
     </div>
   </div>
 
@@ -400,6 +466,30 @@ footer { background: var(--accent); color: rgba(255,255,255,0.55); padding: 40px
   <div class="divider-line"></div>
 </div>
 
+<!-- REVIEWS -->
+<section class="reviews">
+  <p class="section-label">From people who've leaped</p>
+  <div class="review-grid">
+    <div class="review-video-wrap">
+      <video class="review-video" controls preload="none" playsinline poster="client-review-poster.jpg">
+        <source src="client-review.mp4" type="video/mp4">
+        Your browser doesn't support embedded video. <a href="client-review.mp4">Watch it here</a>.
+      </video>
+    </div>
+    <blockquote class="review-quote">
+      <p>"A lot of things have changed for me since the beginning of The Leap. I've recognised things about myself, gathered up the courage to just start, and actually began a project I've wanted to do for a very long time. I met supercool people on this journey and know I have their support now. I got inspired watching them go through their own Leaps, learned a few new things and concepts, and am now fully on my way.</p>
+      <p>I'm super grateful to have been a part of this Leap."</p>
+      <cite>A member of The Leap</cite>
+    </blockquote>
+  </div>
+</section>
+
+<div class="divider">
+  <div class="divider-line"></div>
+  <div class="divider-dot"></div>
+  <div class="divider-line"></div>
+</div>
+
 <!-- FAQ -->
 <section class="faq">
   <p class="section-label">Questions</p>
@@ -442,7 +532,7 @@ footer { background: var(--accent); color: rgba(255,255,255,0.55); padding: 40px
     <p>A few quick questions, no pressure. I read every message myself and I'll get back to you personally within 24 hours.</p>
   </div>
 
-  <form id="leapForm" action="https://formspree.io/f/xdarlzyb" method="POST">
+  <form class="leap-form" id="leapForm" action="https://formspree.io/f/xdarlzyb" method="POST">
     <input type="hidden" name="_subject" value="New enquiry — The Leap">
 
     <div class="field">
@@ -490,14 +580,30 @@ footer { background: var(--accent); color: rgba(255,255,255,0.55); padding: 40px
   <span class="footer-copy">© 2025 Self Trust Club. All rights reserved.</span>
 </footer>
 
+<a href="#apply" class="float-apply" id="floatApply">Apply for The Leap →</a>
+
 <script>
-  const form = document.getElementById('leapForm');
-  const success = document.getElementById('successMessage');
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } });
-    if (res.ok) { form.style.display = 'none'; success.classList.add('visible'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
-    else { alert('Something went wrong — please try again or message me directly.'); }
+  // Floating apply button: show after the hero scrolls away, hide while the form is on screen
+  const floatBtn = document.getElementById('floatApply');
+  const hero = document.querySelector('.hero');
+  const formSection = document.getElementById('apply');
+  let heroVisible = true, formVisible = false;
+  const refresh = () => floatBtn.classList.toggle('visible', !heroVisible && !formVisible);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => { heroVisible = e.isIntersecting; refresh(); }, { threshold: 0 }).observe(hero);
+    new IntersectionObserver(([e]) => { formVisible = e.isIntersecting; refresh(); }, { threshold: 0.12 }).observe(formSection);
+  } else {
+    floatBtn.classList.add('visible');
+  }
+  // Handle every application form (top and bottom) independently
+  document.querySelectorAll('form.leap-form').forEach((f) => {
+    const success = f.closest('.form-section').querySelector('.success-message');
+    f.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const res = await fetch(f.action, { method: 'POST', body: new FormData(f), headers: { 'Accept': 'application/json' } });
+      if (res.ok) { f.style.display = 'none'; if (success) { success.classList.add('visible'); success.scrollIntoView({ behavior: 'smooth', block: 'center' }); } }
+      else { alert('Something went wrong — please try again or message me directly.'); }
+    });
   });
 </script>
 
